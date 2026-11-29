@@ -116,7 +116,7 @@ def render():
     centered(d, 264, 196, "SPAIN VOTES", font(BOLD, 54), RED)
     centered(d, 264, 262, "Snap election · Madrid 09:00", font(BOLD, 27), INK)
     ballot_scene(d, 264, 430)
-    centered(d, 264, 576, "38.7M voters · 350 seats", font(BOLD, 30), INK)
+    centered(d, 264, 576, "38.6M voters · 350 seats", font(BOLD, 30), INK)
     centered(d, 264, 618, "Sanchez or a PP-Vox majority", font(REG, 26), GREY)
     centered(d, 264, 652, "176 seats to govern alone", font(REG, 26), GREY)
 
