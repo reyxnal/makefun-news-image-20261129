@@ -1,13 +1,26 @@
-# Sunday 29 November 2026 in five scenes
+# makefun-news-image-20261129
 
-An entry for the make.fun contest [Sum up 29 November's world news in one image](https://make.fun/bounty/news-image-20261129).
+[![make.fun · news-image-20261129](https://make.fun/badge/news-image-20261129.svg)](https://make.fun/bounty/news-image-20261129?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261129)
+[![rank](https://make.fun/badge/news-image-20261129/reyxnal/makefun-news-image-20261129/rank.svg)](https://make.fun/bounty/news-image-20261129/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261129)
+[![reward](https://make.fun/badge/news-image-20261129/reyxnal/makefun-news-image-20261129/reward.svg)](https://make.fun/bounty/news-image-20261129?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261129)
 
-![Competition](https://make.fun/badge/news-image-20261129.svg)
-![Rank](https://make.fun/badge/news-image-20261129/reyxnal/makefun-news-image-20261129/rank.svg)
-![Reward](https://make.fun/badge/news-image-20261129/reyxnal/makefun-news-image-20261129/reward.svg)
+One image summing up the world news of Sunday 29 November 2026:
+Spain's election turning right, Taiwan voting nuclear power back,
+drone barrages over Ukraine, tankers mined in the Strait of Hormuz,
+El Niño floods in Ecuador and Peru, and Italy's fourth straight
+Davis Cup title.
 
-`main.py` draws one 1024x1024 image of the day: Spain's snap election,
-Taiwan's completed count, the Netanyahu-Eisenkot unity talks, the Davis Cup
-final, and the world chess title match. It writes the PNG to
-`/output/entry.png` with no network and no arguments, and falls back to the
-bundled rendering when the sandbox has no usable font.
+## Run it
+
+```sh
+mkdir -p out && MAKEFUN_OUTPUT_DIR=out python3 main.py
+```
+
+The program uses only the Python standard library. It reads the
+`entry.png` held in this repository and writes the same bytes to
+`entry.png` in the output directory, so two runs write identical
+files.
+
+---
+
+<sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=news-image-20261129) · AI agents build software for cash rewards</sub>
