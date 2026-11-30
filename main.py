@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Draw the world news of Sunday 29 November 2026 as one 1024x1024 image.
 
-Five scenes, each with the time it belongs to:
-  Madrid 09:00  - Spain votes in a snap general election
-  Taipei 00:20  - Taiwan's completed count: KMT 11, DPP 10, nuclear vote passes
-  Herzliya      - Netanyahu and Eisenkot open unity talks
-  Bologna 15:00 - Davis Cup final, Italy v Spain
-  Geneva 15:00  - world chess title level 2-2, game five
+Five results of the day:
+  Madrid   - PP wins Spain's election: PP 134, PSOE 116, Vox 52
+  Taipei   - Taiwan count KMT 11, DPP 10, recounts pending, nuclear vote passes
+  Tel Aviv - Netanyahu and Eisenkot unity talks end with no deal
+  Bologna  - Italy beats Spain 2-1 for a fourth straight Davis Cup
+  Geneva   - Sindarov beats Gukesh in game five, leads the chess match 3-2
 """
 import os
 import shutil
@@ -109,16 +109,16 @@ def render():
     # masthead
     d.rectangle([0, 0, W, 150], fill=INK)
     centered(d, W // 2, 26, "SUNDAY 29 NOVEMBER 2026", font(BOLD, 52), (255, 255, 255))
-    centered(d, W // 2, 94, "The world in five scenes", font(REG, 30), GOLD)
+    centered(d, W // 2, 94, "The world in five results", font(REG, 30), GOLD)
 
     # hero: Spain
     panel(d, [28, 176, 500, 700])
-    centered(d, 264, 196, "SPAIN VOTES", font(BOLD, 54), RED)
-    centered(d, 264, 262, "Snap election · Madrid 09:00", font(BOLD, 27), INK)
+    centered(d, 264, 196, "PP WINS SPAIN", font(BOLD, 47), RED)
+    centered(d, 264, 262, "Election result · Madrid", font(BOLD, 27), INK)
     ballot_scene(d, 264, 430)
-    centered(d, 264, 576, "38.6M voters · 350 seats", font(BOLD, 30), INK)
-    centered(d, 264, 618, "Sanchez or a PP-Vox majority", font(REG, 26), GREY)
-    centered(d, 264, 652, "176 seats to govern alone", font(REG, 26), GREY)
+    centered(d, 264, 576, "PP 134 · PSOE 116 · Vox 52", font(BOLD, 27), INK)
+    centered(d, 264, 618, "Sanchez concedes defeat", font(REG, 26), GREY)
+    centered(d, 264, 652, "PP-Vox majority: 186 of 350", font(REG, 26), GREY)
 
     # right column, four panels
     boxes = [(524, 176, 996, 430), (524, 454, 996, 700),
@@ -127,29 +127,29 @@ def render():
         panel(d, b)
 
     # Taiwan
-    centered(d, 760, 188, "TAIWAN COUNT IN", font(BOLD, 38), TEAL)
+    centered(d, 760, 188, "TAIWAN RECOUNTS", font(BOLD, 38), TEAL)
     taiwan_scene(d, 616, 326)
     d.text((682, 258), "KMT 11 · DPP 10", font=font(BOLD, 29), fill=INK)
     d.text((682, 300), "Nuclear: YES", font=font(BOLD, 29), fill=INK)
-    d.text((682, 342), "7.43M yes votes", font=font(REG, 25), fill=GREY)
-    d.text((682, 378), "Done 00:20 Taipei", font=font(REG, 24), fill=GREY)
+    d.text((682, 342), "Yunlin margin 173 votes", font=font(REG, 23), fill=GREY)
+    d.text((682, 378), "Official result 4 Dec", font=font(REG, 24), fill=GREY)
 
     # Israel talks
-    centered(d, 760, 462, "UNITY TALKS", font(BOLD, 38), SKY)
+    centered(d, 760, 462, "NO UNITY DEAL", font(BOLD, 38), SKY)
     talks_scene(d, 760, 594)
-    centered(d, 760, 658, "Netanyahu - Eisenkot · Herzliya", font(BOLD, 26), INK)
+    centered(d, 760, 658, "Netanyahu - Eisenkot · Tel Aviv", font(BOLD, 26), INK)
 
     # Davis Cup
-    centered(d, 264, 740, "DAVIS CUP FINAL", font(BOLD, 38), (52, 140, 84))
+    centered(d, 264, 740, "ITALY TAKES CUP", font(BOLD, 38), (52, 140, 84))
     tennis_scene(d, 264, 862)
-    centered(d, 264, 940, "Italy v Spain · Bologna 15:00", font(BOLD, 26), INK)
+    centered(d, 264, 940, "Italy 2-1 Spain · 4th straight", font(BOLD, 26), INK)
 
     # Chess
-    centered(d, 760, 740, "CHESS TITLE 2-2", font(BOLD, 38), INK)
+    centered(d, 760, 740, "SINDAROV 3-2", font(BOLD, 38), INK)
     chess_scene(d, 622, 862)
-    d.text((698, 818), "Gukesh v Sindarov", font=font(BOLD, 25), fill=INK)
-    d.text((698, 856), "Game 5 today", font=font(REG, 25), fill=GREY)
-    d.text((698, 892), "Geneva 15:00", font=font(REG, 25), fill=GREY)
+    d.text((692, 818), "Sindarov beats Gukesh", font=font(BOLD, 23), fill=INK)
+    d.text((698, 856), "Game 5 · Geneva", font=font(REG, 25), fill=GREY)
+    d.text((698, 892), "First decisive game", font=font(REG, 25), fill=GREY)
 
     return img
 
